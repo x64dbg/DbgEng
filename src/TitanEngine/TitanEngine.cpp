@@ -5990,6 +5990,11 @@ __declspec(dllexport) bool RequestPause(TitanPausePolicy MaximumPolicy, TITANCBP
     }
     return true;
 }
+__declspec(dllexport) void CancelPause()
+{
+    gPauseCallback = nullptr;
+    gTtdInterruptRequested = false;
+}
 __declspec(dllexport) HANDLE TitanCreateRemoteThread(HANDLE hProcess, LPTHREAD_START_ROUTINE start, LPVOID argument, DWORD creationFlags, LPDWORD threadId)
 {
     const auto process = registeredNativeHandle(hProcess, TitanHandleType::Process);
